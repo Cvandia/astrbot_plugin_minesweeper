@@ -6,10 +6,19 @@ on:
     paths: [pyproject.toml]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  validate_test:
+    uses: ./.github/workflows/python-app.yml
+
+  validate_lint:
+    uses: ./.github/workflows/ruff-check.yml
+
   release:
+    needs: [validate_test, validate_lint]
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
