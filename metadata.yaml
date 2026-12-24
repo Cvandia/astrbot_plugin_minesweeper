@@ -1,7 +1,7 @@
 name: astrbot_plugin_minesweeper
 display_name: 扫雷游戏
 desc: 多人协作扫雷小游戏，支持自然语言开局和结束、三档难度、自定义棋盘、批量操作及 18 套皮肤。
-version: v1.1.0
+version: v1.2.0
 author: Cvandia
 repo: https://github.com/Cvandia/astrbot_plugin_minesweeper
 astrbot_version: ">=4.16,<5"

@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- 同步项目、插件元数据、Python 包和锁文件的 1.2.0 版本号；自动发布前必须通过锁文件、代码检查、测试和构建。
+
 - 新增 main 分支 pyproject.toml 版本变动自动创建 GitHub Release 的工作流，并同步到 uv-project-template。
 
 - 将 Ruff 本地 system 钩子替换为官方 pre-commit Python 钩子，修复 `Executable uv not found`。

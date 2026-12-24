@@ -1,6 +1,6 @@
 name: Pre-commit checks
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_call]
 
 permissions:
   contents: read
@@ -15,5 +15,6 @@ jobs:
           version: "0.8.18"
           python-version: "3.12"
           enable-cache: true
+      - run: uv lock --check
       - run: uv sync --locked
       - run: uv run --locked pre-commit run --all-files --show-diff-on-failure

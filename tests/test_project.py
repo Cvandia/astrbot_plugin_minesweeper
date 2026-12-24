@@ -19,6 +19,15 @@ def test_metadata_version_platforms_and_schema_match_files():
     assert metadata["name"] == ROOT.name
     assert metadata["version"] == "v" + __version__
     assert project["project"]["version"] == __version__
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    editable = [
+        package
+        for package in lock["package"]
+        if package["name"] == project["project"]["name"]
+        and package["source"] == {"editable": "."}
+    ]
+    assert len(editable) == 1
+    assert editable[0]["version"] == __version__
     assert metadata["astrbot_version"] == ">=4.16,<5"
     assert len(metadata["support_platforms"]) == 10
     assert "pages" not in metadata
